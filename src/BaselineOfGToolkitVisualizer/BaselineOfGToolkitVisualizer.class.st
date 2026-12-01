@@ -70,7 +70,6 @@ BaselineOfGToolkitVisualizer >> baseline: spec [
 				package: 'GToolkit-Connector'
 					with: [ spec
 							requires: #('Brick' 'GToolkit-BlocGraph' 'GToolkit-BlocGraph-Layouts' 'GToolkit-BlocGraph-Grad' 'GToolkitPhlow' 'GToolkitPresenter') ];
-				package: 'GToolkit-Diagrammer' with: [ spec requires: #('Brick') ];
 				package: 'GToolkit-TreeMap'
 					with: [ spec requires: #('Brick' 'GToolkit-BlocGraph-Layouts') ];
 				package: 'GToolkit-HistoryFlow'
