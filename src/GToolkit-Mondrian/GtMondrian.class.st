@@ -71,13 +71,14 @@ GtMondrian >> initialize [
 	stack := Stack new.
 	stack push: (GtMondrianStep new 
 		root: ((BlCanvassableElement new
+			id: #'mondrian-root';
 			enableAutoScale;
 			in: [ :aRootElement | aRootElement phlow bePopupContainer ];
 			constraintsDo: [ :c |
 				c horizontal matchParent.
 				c vertical matchParent.
 				c padding: (BlInsets all: 10) ];
-			background: Color white;
+			background: BlTheme default default contentBackground;
 			zIndex: 1)))
 ]
 
