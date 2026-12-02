@@ -570,7 +570,7 @@ GtConnectorExamples >> treeDependeciesExampleWithNoVisualSourceAndNoExplicitRefe
 				beVisualSource.
 
 			toggleButtonOne := BrToggle new
-					aptitude: BrHydraSwitchWithoutTrackAptitude new;
+					aptitude: BrGlamorousToggleWithIconAptitude new;
 					when: BrToggleActivatedEvent
 						do: [ :anEvent | container addChild: dotButtonOne ];
 					when: BrToggleDeactivatedEvent
@@ -578,7 +578,7 @@ GtConnectorExamples >> treeDependeciesExampleWithNoVisualSourceAndNoExplicitRefe
 			toggleButtonOne relocate: 5 @ 5.
 
 			toggleButtonTwo := BrToggle new
-					aptitude: BrHydraSwitchWithoutTrackAptitude new;
+					aptitude: BrGlamorousToggleWithIconAptitude new;
 					when: BrToggleActivatedEvent
 						do: [ :anEvent | container addChild: dotButtonTwo ];
 					when: BrToggleDeactivatedEvent
@@ -642,7 +642,7 @@ GtConnectorExamples >> treeDependeciesExampleWithVisibleVisualSourceAndNoExplici
 				beVisualSource.
 
 			toggleButtonOne := BrToggle new
-					aptitude: BrHydraSwitchWithoutTrackAptitude new;
+					aptitude: BrGlamorousToggleWithIconAptitude new;
 					when: BrToggleActivatedEvent
 						do: [ :anEvent | container addChild: dotButtonOne ];
 					when: BrToggleDeactivatedEvent
@@ -651,7 +651,7 @@ GtConnectorExamples >> treeDependeciesExampleWithVisibleVisualSourceAndNoExplici
 			toggleButtonOne relocate: 5 @ 5.
 
 			toggleButtonTwo := BrToggle new
-					aptitude: BrHydraSwitchWithoutTrackAptitude new;
+					aptitude: BrGlamorousToggleWithIconAptitude new;
 					when: BrToggleActivatedEvent
 						do: [ :anEvent | container addChild: dotButtonTwo ];
 					when: BrToggleDeactivatedEvent
