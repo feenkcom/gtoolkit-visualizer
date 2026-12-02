@@ -41,28 +41,28 @@ BaselineOfGToolkitVisualizer >> baseline: spec [
 	spec for: #'common' do: [
 		spec
 			baseline: 'Brick' with: [
-				spec repository: 'github://feenkcom/Brick:v0.9.204/src' ].
+				spec repository: 'github://feenkcom/Brick:v0.9.205/src' ].
 		spec
 			baseline: 'Beacon' with: [
-				spec repository: 'github://feenkcom/pharo-beacon:v0.5.128/src' ].
+				spec repository: 'github://feenkcom/beacon-st:v0.5.129/src' ].
 		spec
 			baseline: 'GToolkit4SmaCC' with: [
-				spec repository: 'github://feenkcom/gt4smacc:v0.9.284/src' ].
+				spec repository: 'github://feenkcom/gt4smacc:v0.9.285/src' ].
 		spec
 			baseline: 'GToolkitAnnouncerUtility' with: [
-				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.78/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-utility:v0.9.79/src' ].
 		spec
 			baseline: 'GToolkitPhlow' with: [
-				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.243/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-phlow:v0.9.244/src' ].
 		spec
 			baseline: 'GToolkit4Pharo' with: [
-				spec repository: 'github://feenkcom/gt4pharo:v0.7.386/src' ].
+				spec repository: 'github://feenkcom/gt4pharo:v0.7.387/src' ].
 		spec
 			baseline: 'GToolkitPresenter' with: [
-				spec repository: 'github://feenkcom/gtoolkit-presenter:v0.9.387/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-presenter:v0.9.388/src' ].
 		spec
 			baseline: 'GToolkitCoder' with: [
-				spec repository: 'github://feenkcom/gtoolkit-coder:v0.9.301/src' ].
+				spec repository: 'github://feenkcom/gtoolkit-coder:v0.9.302/src' ].
 
 		spec package: 'GToolkit-BlocGraph' with: [
 			spec requires: #(#Brick) ].
@@ -74,8 +74,6 @@ BaselineOfGToolkitVisualizer >> baseline: spec [
 			spec requires: #(#Brick #'GToolkit-BlocGraph' #'GToolkit-BlocGraph-Layouts' #'GToolkit-BlocGraph-Grad' #Beacon #GToolkitPhlow #GToolkit4Pharo) ].
 		spec package: 'GToolkit-Connector' with: [
 			spec requires: #(#Brick #'GToolkit-BlocGraph' #'GToolkit-BlocGraph-Layouts' #'GToolkit-BlocGraph-Grad' #GToolkitPhlow #GToolkitPresenter) ].
-		spec package: 'GToolkit-Diagrammer' with: [
-			spec requires: #(#Brick) ].
 		spec package: 'GToolkit-TreeMap' with: [
 			spec requires: #(#Brick #'GToolkit-BlocGraph-Layouts') ].
 		spec package: 'GToolkit-HistoryFlow' with: [
