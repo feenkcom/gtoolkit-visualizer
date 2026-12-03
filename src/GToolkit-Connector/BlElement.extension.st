@@ -72,7 +72,13 @@ BlElement >> gtExplainerTreeFor: aView [
 						border: (BlBorder paint: (Color orange alpha: 0.8) width: 2);
 						toHead: (BlArrowheadSimpleArrow new
 							border: (BlBorder builder paint: (Color orange alpha: 0.8); width: 4; build)) ];
-				connect: ((self withAllChildrenBreadthFirst select: [:each | each explainer model notNil]) groupedBy: [:each | each explainer model ]) values
+				"Explanations name their model with a Symbol, the targets of GtVariableExplanationLinkStyler with the String given to
+				addVariables:: group them by content"
+				connect: ((self withAllChildrenBreadthFirst select: [ :each | each explainer model notNil ])
+						inject: GtStringContentOrderedDictionary new
+						into: [ :groups :each | 
+							(groups at: each explainer model ifAbsentPut: [ OrderedCollection new ]) add: each.
+							groups ]) values
 				fromAll: [:assoc | assoc select: [:el | el explainer isExplanation ] ]
 				toAll: [:assoc | assoc select: [:el | el explainer isTarget ] ].
 			m layout horizontalTree.
