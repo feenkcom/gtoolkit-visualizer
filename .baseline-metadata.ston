@@ -1,12 +1,12 @@
 {
 	"repositories" : {
-		"github://feenkcom/gt4smacc/src" : "v0.9.289",
-		"github://feenkcom/gt4pharo/src" : "v0.7.390",
+		"github://feenkcom/gt4smacc/src" : "v0.9.290",
+		"github://feenkcom/gt4pharo/src" : "v0.7.391",
 		"github://feenkcom/gtoolkit-utility/src" : "v0.9.80",
-		"github://feenkcom/gtoolkit-presenter/src" : "v0.9.391",
-		"github://feenkcom/gtoolkit-coder/src" : "v0.9.305",
-		"github://feenkcom/gtoolkit-phlow/src" : "v0.9.247",
-		"github://feenkcom/Brick/src" : "v0.9.208",
+		"github://feenkcom/gtoolkit-presenter/src" : "v0.9.392",
+		"github://feenkcom/gtoolkit-coder/src" : "v0.9.306",
+		"github://feenkcom/gtoolkit-phlow/src" : "v0.9.248",
+		"github://feenkcom/Brick/src" : "v0.9.209",
 		"github://feenkcom/beacon-st/src" : "v0.5.129"
 	}
 }
