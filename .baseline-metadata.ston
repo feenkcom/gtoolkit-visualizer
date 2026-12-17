@@ -1,6 +1,6 @@
 {
 	"repositories" : {
-		"github://feenkcom/gt4smacc/src" : "v0.9.312",
+		"github://feenkcom/gt4smacc/src" : "v0.9.313",
 		"github://feenkcom/gt4pharo/src" : "v0.7.418",
 		"github://feenkcom/gtoolkit-utility/src" : "v0.9.85",
 		"github://feenkcom/gtoolkit-presenter/src" : "v0.9.419",
