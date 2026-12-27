@@ -502,6 +502,34 @@ GtSequenceDiagramExamples >> securityLogonViewModel [
 	^ aViewModel
 ]
 
+{ #category : #examples }
+GtSequenceDiagramExamples >> selfMessageLabelStaysInPlaceOnHover [
+	<gtExample>
+	| aDiagram anElement aNode aLabel originalBounds |
+	aDiagram := self sequenceDiagram.
+	aDiagram
+		messagesDepthFirstDo: [ :aMessage | 
+			(aMessage isKindOf: GtSequenceDiagramSelfMessage)
+				ifTrue: [ aMessage model: aMessage name ] ].
+	anElement := aDiagram asElement.
+	anElement updateElementWithSpecification: anElement computeElementChildren.
+	anElement forceLayout.
+	aNode := (anElement
+			allChildrenBreadthFirstSelect: [ :each | each isKindOf: GtSequenceDiagramSelfMessageNodeElement ])
+			first.
+	aLabel := aNode children last children last.
+	originalBounds := aLabel bounds inSpace asRectangle.
+	3
+		timesRepeat: [ aNode styleHovered.
+			anElement forceLayout.
+			self assert: aLabel bounds inSpace asRectangle equals: originalBounds.
+			aNode styleDefault.
+			anElement forceLayout.
+			self assert: aLabel bounds inSpace asRectangle equals: originalBounds ].
+	self assert: aLabel text asString equals: aNode messageViewModel name.
+	^ anElement asPannableElement
+]
+
 { #category : #'examples - sequence diagram' }
 GtSequenceDiagramExamples >> sequenceDiagram [
 	<gtExample>
@@ -595,6 +623,32 @@ GtSequenceDiagramExamples >> sequenceDiagram_messagesDepthFirstDo [
 	^ aDiagram
 ]
 
+{ #category : #examples }
+GtSequenceDiagramExamples >> spacingBeforeFirstMessage [
+	<gtExample>
+	| anElement aSpecification firstMessageNodes |
+	anElement := self sequenceDiagram asElement.
+	aSpecification := anElement computeElementChildren.
+	anElement updateElementWithSpecification: aSpecification.
+	anElement forceLayout.
+	firstMessageNodes := aSpecification messageChildren first nodeElements.
+	aSpecification participantHeaderElements
+		withIndexDo: [ :aHeader :index | 
+			| aLine lineBounds headerBounds nodeBounds |
+			aLine := anElement childAt: aSpecification numberOfParticipants + index.
+			self assert: aLine class equals: GtSequenceDiagramVerticalLineElement.
+			lineBounds := aLine bounds inSpace asRectangle.
+			headerBounds := aHeader bounds inSpace asRectangle.
+			nodeBounds := (firstMessageNodes at: index) bounds inSpace asRectangle.
+			self
+				assert: lineBounds height
+				equals: GtSequenceDiagramUtility verticalLineSegmetHeight.
+			self assert: lineBounds top equals: headerBounds bottom.
+			self assert: lineBounds bottom equals: nodeBounds top.
+			self assert: lineBounds center x equals: nodeBounds center x ].
+	^ anElement asPannableElement
+]
+
 { #category : #'examples - class role' }
 GtSequenceDiagramExamples >> systemClassRole [
 	<gtExample>
@@ -607,4 +661,71 @@ GtSequenceDiagramExamples >> systemClassRole [
 	self assert: system name equals: ':System'.
 
 	^ system
+]
+
+{ #category : #examples }
+GtSequenceDiagramExamples >> themedSequenceDiagramElement [
+	<gtExample>
+	| anElement labels arrows lifelines selfMessages |
+	anElement := self sequenceDiagram asElement.
+	anElement updateElementWithSpecification: anElement computeElementChildren.
+	labels := anElement
+			allChildrenBreadthFirstSelect: [ :each | each isKindOf: BrLabel ].
+	arrows := anElement
+			allChildrenBreadthFirstSelect: [ :each | each isKindOf: BlLineElement ].
+	lifelines := anElement
+			allChildrenBreadthFirstSelect: [ :each | 
+				(each isKindOf: GtSequenceDiagramVerticalLineElement)
+					or: [ each isKindOf: GtSequenceDiagramMessageNodeElement ] ].
+	selfMessages := anElement
+			allChildrenBreadthFirstSelect: [ :each | each isKindOf: GtSequenceDiagramSelfMessageNodeElement ].
+	selfMessages do: [ :each | lifelines add: each children first ].
+	self assert: labels notEmpty.
+	self assert: arrows notEmpty.
+	self assert: lifelines notEmpty.
+	self assert: selfMessages notEmpty.
+
+	{BrGlamorousLightTheme new.
+		BrGlamorousDarkTheme new}
+		do: [ :aTheme | 
+			| foreground font neutralBorder |
+			anElement theme: aTheme.
+			foreground := aTheme label defaultTextForeground
+					blocResolveColorForTheme: aTheme.
+			font := aTheme label defaultTextFont blocResolveFontForTheme: aTheme.
+			neutralBorder := aTheme status neutralBorderColor
+					blocResolveColorForTheme: aTheme.
+			labels
+				do: [ :aLabel | 
+					| attributes fontAttribute foregroundAttribute |
+					attributes := aLabel aptitude label text attributesAt: 1.
+					fontAttribute := attributes
+							detect: [ :each | each isKindOf: BlTextDefaultFontAttribute ].
+					foregroundAttribute := attributes
+							detect: [ :each | each isKindOf: BlTextForegroundAttribute ].
+					self
+						assert: (fontAttribute font blocResolveFontForTheme: aTheme)
+						equals: font.
+					self
+						assert: (foregroundAttribute paint blocResolveColorForTheme: aTheme)
+						equals: foreground ].
+			arrows
+				do: [ :anArrow | 
+					self
+						assert: (anArrow border paint color blocResolveColorForTheme: aTheme)
+						equals: foreground.
+					anArrow toHead
+						ifNotNil: [ :aHead | 
+							self
+								assert: (aHead background paint color blocResolveColorForTheme: aTheme)
+								equals: foreground ] ].
+			lifelines
+				do: [ :aLine | 
+					self
+						assert: (aLine background paint color blocResolveColorForTheme: aTheme)
+						equals: neutralBorder ] ].
+	^ anElement asPannableElement
+		theme: anElement theme;
+		background: anElement theme default contentBackground;
+		yourself
 ]

@@ -40,16 +40,12 @@ GtSequenceDiagramClassRoleElement >> initializeAsyncElementFuture [
 
 { #category : #initialization }
 GtSequenceDiagramClassRoleElement >> initializeChildren [
-	objectElement := BrVerticalPane new
-			fitContent;
-			border: (BlBorder paint: Color black width: 1).
-
+	objectElement := BrVerticalPane new fitContent.
 	labelElement := BrLabel new
 			fitContent;
-			aptitude: (BrGlamorousLabelAptitude new underlineColor: Color black);
+			aptitude: BrGlamorousLabelAptitude new;
 			margin: (BlInsets all: 5);
 			text: ':?'.
-
 	objectElement addChild: labelElement.
 	self addChild: objectElement
 ]
@@ -63,7 +59,8 @@ GtSequenceDiagramClassRoleElement >> initializeEventHandlers [
 GtSequenceDiagramClassRoleElement >> initializeStyle [
 	self
 		aptitude: (BrStyleCommonAptitude new
-				hovered: [ :aStyle | aStyle do: [ self styleHovered ] after: [ self styleDefault ] ])
+				hovered: [ :aStyle | aStyle do: [ self styleHovered ] after: [ self styleDefault ] ]).
+	self styleDefault
 ]
 
 { #category : #'private - event handling' }
@@ -91,30 +88,23 @@ GtSequenceDiagramClassRoleElement >> requestElementUpdate [
 
 { #category : #initialization }
 GtSequenceDiagramClassRoleElement >> styleDefault [
+	| aForeground |
+	aForeground := self theme label defaultTextForeground.
 	labelElement aptitude
-		foreground: Color black;
-		underlineColor: Color black.
-
+		foreground: aForeground;
+		underlineColor: aForeground.
 	objectElement
-		border: (BlBorder builder
-				paint: Color black;
-				width: 1;
-				build)
+		border: (BlBorder paint: self theme status neutralBorderColor width: 1)
 ]
 
 { #category : #'private - styling' }
 GtSequenceDiagramClassRoleElement >> styleHovered [
 	self hasInspecteableModel ifFalse: [ ^ self ].
-
 	labelElement aptitude
-		foreground: BrGlamorousColors hoveredButtonTextColor;
-		underlineColor: BrGlamorousColors hoveredButtonBorderColor.
-
+		foreground: self theme button hoveredTextColor;
+		underlineColor: self theme button hoveredBorderColor.
 	objectElement
-		border: (BlBorder builder
-				paint: BrGlamorousColors hoveredButtonBorderColor;
-				width: 1;
-				build)
+		border: (BlBorder paint: self theme button hoveredBorderColor width: 1)
 ]
 
 { #category : #'api - participant view model' }

@@ -14,11 +14,6 @@ GtSequenceDiagramMessageResponseEdgeElement >> defaultBorder [
 ]
 
 { #category : #initialization }
-GtSequenceDiagramMessageResponseEdgeElement >> defaultColor [
-	^ Color lightGray
-]
-
-{ #category : #initialization }
 GtSequenceDiagramMessageResponseEdgeElement >> initializeHead [
 	super initializeHead.
 	self

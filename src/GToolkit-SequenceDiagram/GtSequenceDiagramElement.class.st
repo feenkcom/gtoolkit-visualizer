@@ -70,6 +70,12 @@ GtSequenceDiagramElement >> updateElementWithSpecification: aSpecification [
 	self removeChildren.
 	self columnCount: aSpecification numberOfParticipants.
 	self addChildren: aSpecification participantHeaderElements.
+	aSpecification messageChildren
+		ifNotEmpty: [ aSpecification numberOfParticipants
+				timesRepeat: [ self
+						addChild: (GtSequenceDiagramVerticalLineElement new
+								vExact: GtSequenceDiagramUtility verticalLineSegmetHeight;
+								yourself) ] ].
 
 	aSpecification messageChildren
 		do: [ :aMessageChild | self addChildren: aMessageChild nodeElements ].
