@@ -13,14 +13,14 @@ Class {
 { #category : #initialization }
 GtSequenceDiagramMessageEdgeElement >> defaultBorder [
 	^ BlBorder builder
-		paint: GtSequenceDiagramUtility messageSendLineDefaultBackgroundColor;
+		paint: self defaultColor;
 		width: GtSequenceDiagramUtility messageLineWidth;
 		build
 ]
 
 { #category : #initialization }
 GtSequenceDiagramMessageEdgeElement >> defaultColor [
-	^ GtSequenceDiagramUtility messageSendLineDefaultBackgroundColor
+	^ self theme label defaultTextForeground
 ]
 
 { #category : #testing }
@@ -45,7 +45,7 @@ GtSequenceDiagramMessageEdgeElement >> initializeChildren [
 				c ignoreByLayout.
 				c ignored horizontal alignCenter.
 				c ignored vertical alignCenter.
-				c margin: (BlInsets top: -1) ].
+				c margin: (BlInsets bottom: 24) ].
 	self addChild: labelElement
 ]
 
@@ -80,8 +80,7 @@ GtSequenceDiagramMessageEdgeElement >> onMouseClick: anEvent [
 { #category : #'private - styling' }
 GtSequenceDiagramMessageEdgeElement >> styleDefault [
 	self border: self defaultBorder.
-	labelElement aptitude
-		foreground: GtSequenceDiagramUtility messageLabelDefaultForegroudColor.
+	labelElement aptitude foreground: self theme label defaultTextForeground.
 
 	toHead ifNil: [ ^ self ].
 

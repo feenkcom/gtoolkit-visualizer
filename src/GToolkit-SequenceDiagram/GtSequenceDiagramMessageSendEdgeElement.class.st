@@ -5,11 +5,6 @@ Class {
 }
 
 { #category : #initialization }
-GtSequenceDiagramMessageSendEdgeElement >> defaultColor [
-	^ GtSequenceDiagramUtility messageSendLineDefaultBackgroundColor
-]
-
-{ #category : #initialization }
 GtSequenceDiagramMessageSendEdgeElement >> initializeHead [
 	super initializeHead.
 	self

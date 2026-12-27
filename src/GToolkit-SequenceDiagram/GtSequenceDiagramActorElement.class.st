@@ -66,7 +66,8 @@ GtSequenceDiagramActorElement >> initializeEventHandlers [
 GtSequenceDiagramActorElement >> initializeStyle [
 	self
 		aptitude: (BrStyleCommonAptitude new
-				hovered: [ :aStyle | aStyle do: [ self styleHovered ] after: [ self styleDefault ] ])
+				hovered: [ :aStyle | aStyle do: [ self styleHovered ] after: [ self styleDefault ] ]).
+	self styleDefault
 ]
 
 { #category : #'private - event handling' }
@@ -94,28 +95,20 @@ GtSequenceDiagramActorElement >> requestElementUpdate [
 
 { #category : #initialization }
 GtSequenceDiagramActorElement >> styleDefault [
-	labelElement aptitude
-		foreground: Color black.
-
+	| aForeground |
+	aForeground := self theme label defaultTextForeground.
+	labelElement aptitude foreground: aForeground.
 	actorElement
-		border: (BlBorder builder
-				paint: Color black;
-				width: 1;
-				build)
+		background: self theme default contentBackground;
+		border: (BlBorder paint: aForeground width: 1)
 ]
 
 { #category : #'private - styling' }
 GtSequenceDiagramActorElement >> styleHovered [
 	self hasInspecteableModel ifFalse: [ ^ self ].
-
-	labelElement aptitude
-		foreground: BrGlamorousColors hoveredButtonTextColor.
-
+	labelElement aptitude foreground: self theme button hoveredTextColor.
 	actorElement
-		border: (BlBorder builder
-				paint: BrGlamorousColors hoveredButtonBorderColor;
-				width: 1;
-				build)
+		border: (BlBorder paint: self theme button hoveredBorderColor width: 1)
 ]
 
 { #category : #'api - participant view model' }

@@ -16,13 +16,13 @@ Class {
 { #category : #initialization }
 GtSequenceDiagramSelfMessageNodeElement >> defaultArrowBorder [
 	^ BlBorder
-		paint: GtSequenceDiagramUtility messageSendLineDefaultBackgroundColor
+		paint: self defaultColor
 		width: GtSequenceDiagramUtility messageLineWidth
 ]
 
 { #category : #initialization }
 GtSequenceDiagramSelfMessageNodeElement >> defaultColor [
-	^ GtSequenceDiagramUtility messageSendLineDefaultBackgroundColor
+	^ self theme label defaultTextForeground
 ]
 
 { #category : #initialization }
@@ -123,9 +123,7 @@ GtSequenceDiagramSelfMessageNodeElement >> initializeChildren [
 			clipChildren: false.
 
 	arrowTwo := BlLineElement new
-			border: (BlBorder
-					paint: GtSequenceDiagramUtility messageSendLineDefaultBackgroundColor
-					width: GtSequenceDiagramUtility messageLineWidth);
+			border: self defaultArrowBorder;
 			fromAnchor: (BlNearestPositionBoundsAnchor
 					referenceElement: aRightTop
 					relatedTo: aRightBottom);
@@ -135,9 +133,7 @@ GtSequenceDiagramSelfMessageNodeElement >> initializeChildren [
 			clipChildren: false.
 
 	arrowThree := BlLineElement new
-			border: (BlBorder
-					paint: GtSequenceDiagramUtility messageSendLineDefaultBackgroundColor
-					width: GtSequenceDiagramUtility messageLineWidth);
+			border: self defaultArrowBorder;
 			fromAnchor: (BlNearestPositionBoundsAnchor
 					referenceElement: aRightBottom
 					relatedTo: aLeftBottom);
@@ -145,18 +141,22 @@ GtSequenceDiagramSelfMessageNodeElement >> initializeChildren [
 					referenceElement: aLeftBottom
 					relatedTo: aRightBottom);
 			toHead: (BlArrowheadTriangle new
-					background: GtSequenceDiagramUtility messageSendLineDefaultBackgroundColor;
+					background: self defaultColor;
 					scale: 3;
-					border: (BlBorder
-							paint: GtSequenceDiagramUtility messageSendLineDefaultBackgroundColor
-							width: GtSequenceDiagramUtility messageLineWidth));
+					border: self defaultArrowBorder);
 			clipChildren: false.
 
 	labelElement := GtSequenceDiagramUtility newMessageLabel
 			constraintsDo: [ :c | 
 				c ignoreByLayout.
-				c ignored horizontal alignRightAt: 1.6.
-				c ignored vertical alignCenter ].
+				c ignored horizontal alignCenter.
+				c ignored vertical alignCenter.
+				c
+					margin: (BlInsets
+							top: 0
+							left: 36
+							bottom: 36
+							right: 0) ].
 
 	messageContainer
 		addChild: arrowOne;
@@ -195,14 +195,13 @@ GtSequenceDiagramSelfMessageNodeElement >> onMouseClick: anEvent [
 
 { #category : #'private - styling' }
 GtSequenceDiagramSelfMessageNodeElement >> styleDefault [
-	labelElement aptitude
-		foreground: GtSequenceDiagramUtility messageLabelDefaultForegroudColor.
+	labelElement aptitude foreground: self theme label defaultTextForeground.
 
 	arrowOne border: self defaultArrowBorder.
 	arrowTwo border: self defaultArrowBorder.
 	arrowThree border: self defaultArrowBorder.
 	arrowThree toHead
-		background: GtSequenceDiagramUtility messageSendLineDefaultBackgroundColor;
+		background: self defaultColor;
 		border: self defaultArrowBorder
 ]
 
