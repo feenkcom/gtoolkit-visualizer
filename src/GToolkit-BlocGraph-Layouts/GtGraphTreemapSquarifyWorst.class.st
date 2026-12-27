@@ -7,7 +7,7 @@ I am used by {{gtClass:GtGraphTreemapSquarifyStep}}.
 
 
 For {{gtExample:GtGraphTreemapLayoutExamples>>#worstAspectRatioWithTwoNodes|label=#nodesCount}} nodes that are located along the side of {{gtExample:GtGraphTreemapLayoutExamples>>#worstAspectRatioWithTwoNodes|label=#length}} length, and with total are size of {{gtExample:GtGraphTreemapLayoutExamples>>#worstAspectRatioWithTwoNodes|label=#totalArea}}, the worst aspect ratio is {{gtExample:GtGraphTreemapLayoutExamples>>#worstAspectRatioWithTwoNodes|label=#value}}:
-{{gtExample:GtGraphTreemapLayoutExamples>>#worstAspectRatioWithTwoNodes|previewShow=#gtPreviewFor:|previewExpanded=true|codeExpanded=falsec}}
+{{gtExample:GtGraphTreemapLayoutExamples>>#worstAspectRatioWithTwoNodes|previewShow=#gtPreviewFor:|previewExpanded=true|codeExpanded=false}}
 
 If we add to the same area another node, we end up with {{gtExample:GtGraphTreemapLayoutExamples>>#worstAspectRatioWithThreeNodes|label=#nodesCount}} nodes and the worst aspect ratio of {{gtExample:GtGraphTreemapLayoutExamples>>#worstAspectRatioWithThreeNodes|label=#value}} value. As this value is bigger then the previous one, {{gtClass:GtGraphTreemapSquarifyStep}} decides to pass the new node to a new area:
 {{gtExample:GtGraphTreemapLayoutExamples>>#worstAspectRatioWithThreeNodes|previewShow=#gtPreviewFor:|previewExpanded=true|codeExpanded=false}}
