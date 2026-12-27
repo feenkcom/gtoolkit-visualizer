@@ -45,10 +45,8 @@ GtSequenceDiagramUtility class >> messageZIndex [
 GtSequenceDiagramUtility class >> newMessageLabel [
 	^ BrLabel new
 		fitContent;
-		aptitude: (BrGlamorousLabelAptitude new
-				fontSize: 9;
-				foreground: self messageLabelDefaultForegroudColor;
-				background: Color white);
+		aptitude: BrGlamorousLabelAptitude new;
+		background: BlTheme default default contentBackground;
 		margin: (BlInsets top: -1);
 		text: '';
 		zIndex: self labelZIndex
@@ -56,9 +54,7 @@ GtSequenceDiagramUtility class >> newMessageLabel [
 
 { #category : #'api - constants' }
 GtSequenceDiagramUtility class >> verticalLineDefaultBackgroundColor [
-	"Object activity vertical line color"
-
-	^ Color lightGray
+	^ BlTheme default status neutralBorderColor
 ]
 
 { #category : #'api - constants' }
