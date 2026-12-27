@@ -45,6 +45,21 @@ GtSequenceDiagramMessageChildren >> fromNodeElement [
 	^ fromNodeElement
 ]
 
+{ #category : #layout }
+GtSequenceDiagramMessageChildren >> layoutAfterTrailingSpace: aTrailingSpace [
+	| spacing |
+	spacing := edgeElement ifNotNil: #spacingAbove.
+	(aTrailingSpace isNil or: [ spacing isNil ])
+		ifTrue: [ ^ fromNodeElement spaceBelowMessage ].
+	nodeElements do: [ :each | each vExact: spacing ].
+	{fromNodeElement.
+		toNodeElement}
+		do: [ :each | 
+			each anchorElement
+				constraintsDo: [ :c | c frame vertical alignCenterAt: 1 offset: aTrailingSpace negated ] ].
+	^ aTrailingSpace
+]
+
 { #category : #accessing }
 GtSequenceDiagramMessageChildren >> nodeElements [
 

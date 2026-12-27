@@ -50,3 +50,8 @@ GtSequenceDiagramMessageNodeElement >> initializeChildren [
 
 	self addChild: anchorElement
 ]
+
+{ #category : #layout }
+GtSequenceDiagramMessageNodeElement >> spaceBelowMessage [
+	^ GtSequenceDiagramUtility verticalLineSegmetHeight / 2
+]

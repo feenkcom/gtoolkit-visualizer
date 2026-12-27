@@ -8,6 +8,11 @@ Class {
 	#category : #'GToolkit-SequenceDiagram-Model'
 }
 
+{ #category : #accessing }
+GtSequenceDiagramResponseMessage >> name [
+	^ super name ifNil: [ '' ]
+]
+
 { #category : #'instance creation' }
 GtSequenceDiagramResponseMessage >> newMessageEdgeElementUsingBuilder: aBuilder viewModel: aViewModel [
 	<return: #GtSequenceDiagramMessageEdgeElement>

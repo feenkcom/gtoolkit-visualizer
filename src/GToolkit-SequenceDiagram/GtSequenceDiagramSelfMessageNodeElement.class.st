@@ -16,7 +16,7 @@ Class {
 { #category : #initialization }
 GtSequenceDiagramSelfMessageNodeElement >> defaultArrowBorder [
 	^ BlBorder
-		paint: self defaultColor
+		paint: self theme status neutralBorderColor
 		width: GtSequenceDiagramUtility messageLineWidth
 ]
 
@@ -143,7 +143,7 @@ GtSequenceDiagramSelfMessageNodeElement >> initializeChildren [
 			toHead: (BlArrowheadTriangle new
 					background: self defaultColor;
 					scale: 3;
-					border: self defaultArrowBorder);
+					border: (self defaultArrowBorder copyWithPaint: self defaultColor asBlPaint));
 			clipChildren: false.
 
 	labelElement := GtSequenceDiagramUtility newMessageLabel
@@ -193,6 +193,14 @@ GtSequenceDiagramSelfMessageNodeElement >> onMouseClick: anEvent [
 	self phlow spawnObject: self messageViewModel model
 ]
 
+{ #category : #layout }
+GtSequenceDiagramSelfMessageNodeElement >> spaceBelowMessage [
+	"The loop ends at the center of its one-pixel bottom anchor."
+
+	^ (GtSequenceDiagramUtility verticalLineSegmetHeight
+		- self defaultMessageContainerHeight + 1) / 2
+]
+
 { #category : #'private - styling' }
 GtSequenceDiagramSelfMessageNodeElement >> styleDefault [
 	labelElement aptitude foreground: self theme label defaultTextForeground.
@@ -202,7 +210,7 @@ GtSequenceDiagramSelfMessageNodeElement >> styleDefault [
 	arrowThree border: self defaultArrowBorder.
 	arrowThree toHead
 		background: self defaultColor;
-		border: self defaultArrowBorder
+		border: (self defaultArrowBorder copyWithPaint: self defaultColor asBlPaint)
 ]
 
 { #category : #'private - styling' }

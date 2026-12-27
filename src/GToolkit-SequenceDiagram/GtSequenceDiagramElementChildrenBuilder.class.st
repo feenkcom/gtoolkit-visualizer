@@ -23,11 +23,12 @@ GtSequenceDiagramElementChildrenBuilder >> build [
 
 { #category : #building }
 GtSequenceDiagramElementChildrenBuilder >> buildMessageElements [
-	| allMessageChildren |
+	| allMessageChildren trailingSpace |
 	allMessageChildren := self specification messageViewModels
 			collect: [ :aMessageViewModel | self computeMessageViewModelElements: aMessageViewModel ]
 			thenReject: #isNil.
-
+	allMessageChildren
+		do: [ :each | trailingSpace := each layoutAfterTrailingSpace: trailingSpace ].
 	self specification messageChildren: allMessageChildren
 ]
 

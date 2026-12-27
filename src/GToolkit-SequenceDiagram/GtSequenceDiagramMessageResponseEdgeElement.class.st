@@ -7,7 +7,7 @@ Class {
 { #category : #initialization }
 GtSequenceDiagramMessageResponseEdgeElement >> defaultBorder [
 	^ BlBorder builder
-		paint: self defaultColor;
+		paint: self theme status neutralBorderColor;
 		width: GtSequenceDiagramUtility messageLineWidth;
 		dashArray: #(4 4);
 		build
@@ -23,6 +23,13 @@ GtSequenceDiagramMessageResponseEdgeElement >> initializeHead [
 				border: (BlBorder
 						paint: self defaultColor
 						width: GtSequenceDiagramUtility messageLineWidth))
+]
+
+{ #category : #layout }
+GtSequenceDiagramMessageResponseEdgeElement >> spacingAbove [
+	^ (self hasMessageViewModel and: [ self messageViewModel name isNotEmpty ])
+		ifTrue: [ super spacingAbove ]
+		ifFalse: [ 4 ]
 ]
 
 { #category : #'private - styling' }

@@ -13,7 +13,7 @@ Class {
 { #category : #initialization }
 GtSequenceDiagramMessageEdgeElement >> defaultBorder [
 	^ BlBorder builder
-		paint: self defaultColor;
+		paint: self theme status neutralBorderColor;
 		width: GtSequenceDiagramUtility messageLineWidth;
 		build
 ]
@@ -31,22 +31,10 @@ GtSequenceDiagramMessageEdgeElement >> hasInspecteableModel [
 { #category : #initialization }
 GtSequenceDiagramMessageEdgeElement >> initialize [
 	super initialize.
-	self initializeChildren.
 	self initializeHead.
 	self initializeStyle.
 	self initializeEventHandlers.
-	self styleDefault.
-]
-
-{ #category : #initialization }
-GtSequenceDiagramMessageEdgeElement >> initializeChildren [
-	labelElement := GtSequenceDiagramUtility newMessageLabel
-			constraintsDo: [ :c | 
-				c ignoreByLayout.
-				c ignored horizontal alignCenter.
-				c ignored vertical alignCenter.
-				c margin: (BlInsets bottom: 24) ].
-	self addChild: labelElement
+	self styleDefault
 ]
 
 { #category : #initialization }
@@ -65,6 +53,23 @@ GtSequenceDiagramMessageEdgeElement >> initializeStyle [
 				hovered: [ :aStyle | aStyle do: [ self styleHovered ] after: [ self styleDefault ] ])
 ]
 
+{ #category : #initialization }
+GtSequenceDiagramMessageEdgeElement >> newLabelElement [
+	| aLabel aForeground |
+	aLabel := GtSequenceDiagramUtility newMessageLabel
+			constraintsDo: [ :c | 
+				c ignoreByLayout.
+				c ignored horizontal alignCenter.
+				c ignored vertical alignCenter.
+				c margin: (BlInsets bottom: 24) ].
+	aForeground := ((self states hasState: BlElementState hovered)
+			and: [ self hasInspecteableModel ])
+			ifTrue: [ GtSequenceDiagramUtility hoveredBackgroundColor ]
+			ifFalse: [ self theme label defaultTextForeground ].
+	aLabel aptitude foreground: aForeground.
+	^ aLabel
+]
+
 { #category : #'api - message view model' }
 GtSequenceDiagramMessageEdgeElement >> onMessageViewModelChanged [
 	self updateElement
@@ -77,24 +82,26 @@ GtSequenceDiagramMessageEdgeElement >> onMouseClick: anEvent [
 	self phlow spawnObject: self messageViewModel model
 ]
 
+{ #category : #layout }
+GtSequenceDiagramMessageEdgeElement >> spacingAbove [
+	^ nil
+]
+
 { #category : #'private - styling' }
 GtSequenceDiagramMessageEdgeElement >> styleDefault [
 	self border: self defaultBorder.
-	labelElement aptitude foreground: self theme label defaultTextForeground.
-
+	labelElement
+		ifNotNil: [ :aLabel | aLabel aptitude foreground: self theme label defaultTextForeground ].
 	toHead ifNil: [ ^ self ].
-
 	toHead background: self defaultColor.
-	toHead border: self defaultBorder
+	toHead border: (self defaultBorder copyWithPaint: self defaultColor asBlPaint)
 ]
 
 { #category : #'private - styling' }
 GtSequenceDiagramMessageEdgeElement >> styleHovered [
 	self hasInspecteableModel ifFalse: [ ^ self ].
-
-	labelElement aptitude
-		foreground: GtSequenceDiagramUtility hoveredBackgroundColor.
-
+	labelElement
+		ifNotNil: [ :aLabel | aLabel aptitude foreground: GtSequenceDiagramUtility hoveredBackgroundColor ].
 	toHead ifNil: [ ^ self ].
 	toHead background: GtSequenceDiagramUtility hoveredBackgroundColor.
 	toHead
@@ -106,5 +113,18 @@ GtSequenceDiagramMessageEdgeElement >> styleHovered [
 
 { #category : #'private - updating' }
 GtSequenceDiagramMessageEdgeElement >> updateElement [
-	labelElement text: self messageViewModel name asString
+	| aName |
+	aName := self hasMessageViewModel
+			ifTrue: [ self messageViewModel name ifNil: [ '' ] ifNotNil: #asString ]
+			ifFalse: [ '' ].
+	aName
+		ifEmpty: [ labelElement
+				ifNotNil: [ :aLabel | 
+					self removeChild: aLabel.
+					labelElement := nil ].
+			^ self ].
+	labelElement
+		ifNil: [ labelElement := self newLabelElement.
+			self addChild: labelElement ].
+	labelElement text: aName
 ]
