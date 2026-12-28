@@ -146,7 +146,7 @@ GtSequenceDiagramSelfMessageNodeElement >> initializeChildren [
 					border: (self defaultArrowBorder copyWithPaint: self defaultColor asBlPaint));
 			clipChildren: false.
 
-	labelElement := GtSequenceDiagramUtility newMessageLabel
+	labelElement := GtSequenceDiagramMessageLabelElement new
 			constraintsDo: [ :c | 
 				c ignoreByLayout.
 				c ignored horizontal alignCenter.
@@ -203,7 +203,7 @@ GtSequenceDiagramSelfMessageNodeElement >> spaceBelowMessage [
 
 { #category : #'private - styling' }
 GtSequenceDiagramSelfMessageNodeElement >> styleDefault [
-	labelElement aptitude foreground: self theme label defaultTextForeground.
+	labelElement foreground: self theme label defaultTextForeground.
 
 	arrowOne border: self defaultArrowBorder.
 	arrowTwo border: self defaultArrowBorder.
@@ -217,8 +217,7 @@ GtSequenceDiagramSelfMessageNodeElement >> styleDefault [
 GtSequenceDiagramSelfMessageNodeElement >> styleHovered [
 	self hasInspecteableModel ifFalse: [ ^ self ].
 
-	labelElement aptitude
-		foreground: GtSequenceDiagramUtility hoveredBackgroundColor.
+	labelElement foreground: GtSequenceDiagramUtility hoveredBackgroundColor.
 
 	arrowOne border: self hoveredArrowBorder.
 	arrowTwo border: self hoveredArrowBorder.
@@ -232,11 +231,13 @@ GtSequenceDiagramSelfMessageNodeElement >> styleHovered [
 GtSequenceDiagramSelfMessageNodeElement >> updateElement [
 	| aName |
 	aName := self messageViewModel name asString.
-	labelElement text: aName.
+	labelElement
+		text: aName;
+		intermediary: self messageViewModel message intermediary.
 
 	aName size < 10
 		ifTrue: [ messageContainer hExact: self defaultMessageContainerWidth ]
 		ifFalse: [ | anExtraWidth |
-			anExtraWidth := (aName size - 10).
+			anExtraWidth := aName size - 10.
 			messageContainer hExact: self defaultMessageContainerWidth + anExtraWidth ]
 ]

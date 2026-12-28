@@ -56,7 +56,7 @@ GtSequenceDiagramMessageEdgeElement >> initializeStyle [
 { #category : #initialization }
 GtSequenceDiagramMessageEdgeElement >> newLabelElement [
 	| aLabel aForeground |
-	aLabel := GtSequenceDiagramUtility newMessageLabel
+	aLabel := GtSequenceDiagramMessageLabelElement new
 			constraintsDo: [ :c | 
 				c ignoreByLayout.
 				c ignored horizontal alignCenter.
@@ -66,7 +66,7 @@ GtSequenceDiagramMessageEdgeElement >> newLabelElement [
 			and: [ self hasInspecteableModel ])
 			ifTrue: [ GtSequenceDiagramUtility hoveredBackgroundColor ]
 			ifFalse: [ self theme label defaultTextForeground ].
-	aLabel aptitude foreground: aForeground.
+	aLabel foreground: aForeground.
 	^ aLabel
 ]
 
@@ -91,7 +91,7 @@ GtSequenceDiagramMessageEdgeElement >> spacingAbove [
 GtSequenceDiagramMessageEdgeElement >> styleDefault [
 	self border: self defaultBorder.
 	labelElement
-		ifNotNil: [ :aLabel | aLabel aptitude foreground: self theme label defaultTextForeground ].
+		ifNotNil: [ :aLabel | aLabel foreground: self theme label defaultTextForeground ].
 	toHead ifNil: [ ^ self ].
 	toHead background: self defaultColor.
 	toHead border: (self defaultBorder copyWithPaint: self defaultColor asBlPaint)
@@ -101,7 +101,7 @@ GtSequenceDiagramMessageEdgeElement >> styleDefault [
 GtSequenceDiagramMessageEdgeElement >> styleHovered [
 	self hasInspecteableModel ifFalse: [ ^ self ].
 	labelElement
-		ifNotNil: [ :aLabel | aLabel aptitude foreground: GtSequenceDiagramUtility hoveredBackgroundColor ].
+		ifNotNil: [ :aLabel | aLabel foreground: GtSequenceDiagramUtility hoveredBackgroundColor ].
 	toHead ifNil: [ ^ self ].
 	toHead background: GtSequenceDiagramUtility hoveredBackgroundColor.
 	toHead
@@ -126,5 +126,7 @@ GtSequenceDiagramMessageEdgeElement >> updateElement [
 	labelElement
 		ifNil: [ labelElement := self newLabelElement.
 			self addChild: labelElement ].
-	labelElement text: aName
+	labelElement
+		text: aName;
+		intermediary: self messageViewModel message intermediary
 ]
