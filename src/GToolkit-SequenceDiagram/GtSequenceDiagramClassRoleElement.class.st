@@ -57,10 +57,10 @@ GtSequenceDiagramClassRoleElement >> initializeEventHandlers [
 
 { #category : #initialization }
 GtSequenceDiagramClassRoleElement >> initializeStyle [
-	self
-		aptitude: (BrStyleCommonAptitude new
-				hovered: [ :aStyle | aStyle do: [ self styleHovered ] after: [ self styleDefault ] ]).
-	self styleDefault
+	labelElement aptitude foreground: self theme label defaultTextForeground.
+	objectElement
+		geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
+		addAptitude: BrGlamorousFadedButtonExteriourAptitude new
 ]
 
 { #category : #'private - event handling' }
@@ -84,27 +84,6 @@ GtSequenceDiagramClassRoleElement >> onParticipantViewModelChanged [
 GtSequenceDiagramClassRoleElement >> requestElementUpdate [
 	self
 		withAsyncFutureDo: [ :anAsyncElementFuture | anAsyncElementFuture future: [ self participantViewModel participant ] ]
-]
-
-{ #category : #initialization }
-GtSequenceDiagramClassRoleElement >> styleDefault [
-	| aForeground |
-	aForeground := self theme label defaultTextForeground.
-	labelElement aptitude
-		foreground: aForeground;
-		underlineColor: aForeground.
-	objectElement
-		border: (BlBorder paint: self theme status neutralBorderColor width: 1)
-]
-
-{ #category : #'private - styling' }
-GtSequenceDiagramClassRoleElement >> styleHovered [
-	self hasInspecteableModel ifFalse: [ ^ self ].
-	labelElement aptitude
-		foreground: self theme button hoveredTextColor;
-		underlineColor: self theme button hoveredBorderColor.
-	objectElement
-		border: (BlBorder paint: self theme button hoveredBorderColor width: 1)
 ]
 
 { #category : #'api - participant view model' }

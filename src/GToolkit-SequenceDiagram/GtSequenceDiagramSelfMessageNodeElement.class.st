@@ -16,13 +16,13 @@ Class {
 { #category : #initialization }
 GtSequenceDiagramSelfMessageNodeElement >> defaultArrowBorder [
 	^ BlBorder
-		paint: self theme status neutralBorderColor
+		paint: self defaultColor
 		width: GtSequenceDiagramUtility messageLineWidth
 ]
 
 { #category : #initialization }
 GtSequenceDiagramSelfMessageNodeElement >> defaultColor [
-	^ self theme label defaultTextForeground
+	^ self theme status neutralBorderColor
 ]
 
 { #category : #initialization }

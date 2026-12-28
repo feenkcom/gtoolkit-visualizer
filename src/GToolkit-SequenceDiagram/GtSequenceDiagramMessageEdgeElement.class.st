@@ -13,14 +13,14 @@ Class {
 { #category : #initialization }
 GtSequenceDiagramMessageEdgeElement >> defaultBorder [
 	^ BlBorder builder
-		paint: self theme status neutralBorderColor;
+		paint: self defaultColor;
 		width: GtSequenceDiagramUtility messageLineWidth;
 		build
 ]
 
 { #category : #initialization }
 GtSequenceDiagramMessageEdgeElement >> defaultColor [
-	^ self theme label defaultTextForeground
+	^ self theme status neutralBorderColor
 ]
 
 { #category : #testing }
@@ -115,7 +115,9 @@ GtSequenceDiagramMessageEdgeElement >> styleHovered [
 GtSequenceDiagramMessageEdgeElement >> updateElement [
 	| aName |
 	aName := self hasMessageViewModel
-			ifTrue: [ self messageViewModel name ifNil: [ '' ] ifNotNil: #asString ]
+			ifTrue: [ self messageViewModel name
+					ifNil: [ '' ]
+					ifNotNil: [ :aValue | aValue asString ] ]
 			ifFalse: [ '' ].
 	aName
 		ifEmpty: [ labelElement
