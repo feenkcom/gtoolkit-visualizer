@@ -296,7 +296,7 @@ GtSequenceDiagramExamples >> compactResponseSpacing [
 						lastStroke := (container children asArray
 								select: [ :aChild | aChild isKindOf: BlLineElement ]) last.
 						container bounds inSpace asRectangle top + lastStroke fromPosition y ].
-			(each edgeElement ifNotNil: #spacingAbove)
+			(each edgeElement ifNotNil: [ :aValue | aValue spacingAbove ])
 				ifNotNil: [ :aSpacing | 
 					self assert: aSpacing equals: 4.
 					self assert: lineY - previousLineY equals: aSpacing.

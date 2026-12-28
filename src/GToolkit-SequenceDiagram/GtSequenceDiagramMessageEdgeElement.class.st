@@ -115,7 +115,7 @@ GtSequenceDiagramMessageEdgeElement >> styleHovered [
 GtSequenceDiagramMessageEdgeElement >> updateElement [
 	| aName |
 	aName := self hasMessageViewModel
-			ifTrue: [ self messageViewModel name ifNil: [ '' ] ifNotNil: #asString ]
+			ifTrue: [ self messageViewModel name ifNil: [ '' ] ifNotNil: [ :aValue | aValue asString ] ]
 			ifFalse: [ '' ].
 	aName
 		ifEmpty: [ labelElement
