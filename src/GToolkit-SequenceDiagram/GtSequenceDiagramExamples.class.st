@@ -188,6 +188,7 @@ GtSequenceDiagramExamples >> basicResponseMessage [
 	| aMessage |
 	aMessage := GtSequenceDiagramResponseMessage new.
 
+	self assert: aMessage name isEmpty.
 	^ aMessage
 ]
 
@@ -264,6 +265,45 @@ GtSequenceDiagramExamples >> builderWithOneMessage [
 		name: 'isInDatabase(name)'.
 
 	^ aBuilder
+]
+
+{ #category : #examples }
+GtSequenceDiagramExamples >> compactResponseSpacing [
+	<gtExample>
+	| aDiagram aFirstCall aFirstResponse anElement aSpecification previousLineY responseCount |
+	aDiagram := self sequenceDiagram.
+	aFirstCall := aDiagram messages first.
+	aFirstResponse := GtSequenceDiagramResponseMessage new
+			sender: aFirstCall receiver;
+			receiver: aFirstCall sender;
+			yourself.
+	aFirstCall message: aFirstResponse.
+	aDiagram
+		messagesDepthFirstDo: [ :each | (each isKindOf: GtSequenceDiagramResponseMessage) ifTrue: [ each name: nil ] ].
+
+	anElement := aDiagram asElement.
+	aSpecification := anElement computeElementChildren.
+	anElement updateElementWithSpecification: aSpecification.
+	anElement forceLayout.
+	responseCount := 0.
+	aSpecification messageChildren
+		do: [ :each | 
+			| lineY |
+			lineY := each edgeElement
+					ifNotNil: [ :anEdge | anEdge fromPosition y ]
+					ifNil: [ | container lastStroke |
+						container := each fromNodeElement children last.
+						lastStroke := (container children asArray
+								select: [ :aChild | aChild isKindOf: BlLineElement ]) last.
+						container bounds inSpace asRectangle top + lastStroke fromPosition y ].
+			(each edgeElement ifNotNil: [ :aValue | aValue spacingAbove ])
+				ifNotNil: [ :aSpacing | 
+					self assert: aSpacing equals: 4.
+					self assert: lineY - previousLineY equals: aSpacing.
+					responseCount := responseCount + 1 ].
+			previousLineY := lineY ].
+	self assert: responseCount equals: 3.
+	^ anElement asPannableElement
 ]
 
 { #category : #'examples - builder' }
@@ -392,6 +432,7 @@ GtSequenceDiagramExamples >> isValidResponseMessage [
 
 	self assert: aMessage sender equals: anAccountDb.
 	self assert: aMessage receiver equals: aSecurityLogon.
+	self assert: aMessage name equals: 'valid'.
 	self assert: aMessage messages size equals: 0.
 
 	^ aMessage
@@ -713,11 +754,16 @@ GtSequenceDiagramExamples >> themedSequenceDiagramElement [
 				do: [ :anArrow | 
 					self
 						assert: (anArrow border paint color blocResolveColorForTheme: aTheme)
-						equals: foreground.
+						equals: neutralBorder.
+					(anArrow isKindOf: GtSequenceDiagramMessageResponseEdgeElement)
+						ifTrue: [ self assert: anArrow border style dashArray equals: #(4 4) ].
 					anArrow toHead
 						ifNotNil: [ :aHead | 
 							self
 								assert: (aHead background paint color blocResolveColorForTheme: aTheme)
+								equals: foreground.
+							self
+								assert: (aHead border paint color blocResolveColorForTheme: aTheme)
 								equals: foreground ] ].
 			lifelines
 				do: [ :aLine | 
