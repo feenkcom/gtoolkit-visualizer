@@ -4,7 +4,6 @@ Class {
 	#traits : 'TGtWithSequenceDiagramParticipantViewModel',
 	#classTraits : 'TGtWithSequenceDiagramParticipantViewModel classTrait',
 	#instVars : [
-		'labelElement',
 		'objectElement'
 	],
 	#category : #'GToolkit-SequenceDiagram-UI'
@@ -19,7 +18,6 @@ GtSequenceDiagramClassRoleElement >> hasInspecteableModel [
 GtSequenceDiagramClassRoleElement >> initialize [
 	super initialize.
 	self initializeChildren.
-	self initializeStyle.
 	self initializeEventHandlers.
 	self initializeAsyncElementFuture.
 
@@ -40,27 +38,17 @@ GtSequenceDiagramClassRoleElement >> initializeAsyncElementFuture [
 
 { #category : #initialization }
 GtSequenceDiagramClassRoleElement >> initializeChildren [
-	objectElement := BrVerticalPane new fitContent.
-	labelElement := BrLabel new
-			fitContent;
-			aptitude: BrGlamorousLabelAptitude new;
-			margin: (BlInsets all: 5);
-			text: ':?'.
-	objectElement addChild: labelElement.
+	objectElement := BrButton new
+			aptitude: BrGlamorousFadedButtonWithLabelAptitude;
+			label: ':?';
+			action: [ :aButton :aModel :anEvent | self onMouseClick: anEvent ];
+			yourself.
 	self addChild: objectElement
 ]
 
 { #category : #initialization }
 GtSequenceDiagramClassRoleElement >> initializeEventHandlers [
 	self when: BlClickEvent do: [ :anEvent | self onMouseClick: anEvent ]
-]
-
-{ #category : #initialization }
-GtSequenceDiagramClassRoleElement >> initializeStyle [
-	labelElement aptitude foreground: self theme label defaultTextForeground.
-	objectElement
-		geometry: (BlRoundedRectangleGeometry cornerRadius: 4);
-		addAptitude: BrGlamorousFadedButtonExteriourAptitude new
 ]
 
 { #category : #'private - event handling' }
@@ -101,7 +89,5 @@ GtSequenceDiagramClassRoleElement >> unsubscribeFromParticipantViewModel [
 
 { #category : #'private - updating' }
 GtSequenceDiagramClassRoleElement >> updateElementWithParticipant: aParticipant [
-	labelElement text: aParticipant name.
-	
-	aParticipant hasModel ifFalse: [ ^ self ].
+	objectElement label: aParticipant name
 ]
