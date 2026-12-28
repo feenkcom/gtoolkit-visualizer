@@ -48,7 +48,7 @@ GtSequenceDiagramMessageChildren >> fromNodeElement [
 { #category : #layout }
 GtSequenceDiagramMessageChildren >> layoutAfterTrailingSpace: aTrailingSpace [
 	| spacing |
-	spacing := edgeElement ifNotNil: #spacingAbove.
+	spacing := edgeElement ifNotNil: [ :aValue | aValue spacingAbove ].
 	(aTrailingSpace isNil or: [ spacing isNil ])
 		ifTrue: [ ^ fromNodeElement spaceBelowMessage ].
 	nodeElements do: [ :each | each vExact: spacing ].
