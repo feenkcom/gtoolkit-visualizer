@@ -3,6 +3,9 @@ Class {
 	#superclass : #BrHorizontalGrid,
 	#traits : 'TGtWithSequenceDiagramViewModel',
 	#classTraits : 'TGtWithSequenceDiagramViewModel classTrait',
+	#instVars : [
+		'participantSpacing'
+	],
 	#category : #'GToolkit-SequenceDiagram-UI'
 }
 
@@ -12,8 +15,7 @@ GtSequenceDiagramElement >> computeElementChildren [
 	| aBuilder |
 	aBuilder := GtSequenceDiagramElementChildrenBuilder
 			fromSequenceDiagramViewModel: self sequenceDiagramViewModel.
-	aBuilder build.
-
+	aBuilder buildWithParticipantSpacing: self participantSpacing.
 	^ aBuilder specification
 ]
 
@@ -44,6 +46,22 @@ GtSequenceDiagramElement >> onSequenceDiagramChanged: anAnnouncement [
 { #category : #'api - sequence diagram view model' }
 GtSequenceDiagramElement >> onSequenceDiagramViewModelChanged [
 	self requestElementUpdate
+]
+
+{ #category : #accessing }
+GtSequenceDiagramElement >> participantSpacing [
+	"Answer the horizontal spacing override in pixels, or nil for automatic spacing."
+
+	^ participantSpacing
+]
+
+{ #category : #accessing }
+GtSequenceDiagramElement >> participantSpacing: aNumberOrNil [
+	"Set the horizontal spacing in pixels. Nil derives it from the message names."
+
+	participantSpacing = aNumberOrNil ifTrue: [ ^ self ].
+	participantSpacing := aNumberOrNil.
+	self hasSequenceDiagramViewModel ifTrue: [ self requestElementUpdate ]
 ]
 
 { #category : #'private - updating' }
