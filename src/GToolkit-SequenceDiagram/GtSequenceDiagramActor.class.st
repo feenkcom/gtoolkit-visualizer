@@ -5,10 +5,18 @@ Class {
 	#classTraits : 'TGtSequenceDiagramParticipant classTrait',
 	#instVars : [
 		'name',
-		'model'
+		'model',
+		'icon',
+		'textOnly'
 	],
 	#category : #'GToolkit-SequenceDiagram-Model'
 }
+
+{ #category : #styling }
+GtSequenceDiagramActor >> beTextOnly [
+	icon := nil.
+	textOnly := true
+]
 
 { #category : #testing }
 GtSequenceDiagramActor >> hasModel [
@@ -16,10 +24,26 @@ GtSequenceDiagramActor >> hasModel [
 ]
 
 { #category : #accessing }
+GtSequenceDiagramActor >> icon [
+	^ icon
+]
+
+{ #category : #accessing }
+GtSequenceDiagramActor >> icon: anIconStencil [
+	icon := anIconStencil.
+	textOnly := false
+]
+
+{ #category : #accessing }
 GtSequenceDiagramActor >> initialize [
 	super initialize.
 
 	name := 'Actor'
+]
+
+{ #category : #testing }
+GtSequenceDiagramActor >> isTextOnly [
+	^ textOnly == true
 ]
 
 { #category : #accessing }

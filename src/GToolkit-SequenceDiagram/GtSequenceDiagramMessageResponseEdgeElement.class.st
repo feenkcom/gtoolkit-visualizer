@@ -7,7 +7,7 @@ Class {
 { #category : #initialization }
 GtSequenceDiagramMessageResponseEdgeElement >> defaultBorder [
 	^ BlBorder builder
-		paint: self theme status neutralBorderColor;
+		paint: self defaultColor;
 		width: GtSequenceDiagramUtility messageLineWidth;
 		dashArray: #(4 4);
 		build

@@ -6,7 +6,8 @@ Class {
 	#instVars : [
 		'messages',
 		'name',
-		'model'
+		'model',
+		'intermediary'
 	],
 	#category : #'GToolkit-SequenceDiagram-Model'
 }
@@ -39,6 +40,16 @@ GtSequenceDiagramMessage >> initialize [
 	super initialize.
 
 	messages := Array empty
+]
+
+{ #category : #accessing }
+GtSequenceDiagramMessage >> intermediary [
+	^ intermediary
+]
+
+{ #category : #accessing }
+GtSequenceDiagramMessage >> intermediary: anObject [
+	intermediary := anObject
 ]
 
 { #category : #'api - building' }

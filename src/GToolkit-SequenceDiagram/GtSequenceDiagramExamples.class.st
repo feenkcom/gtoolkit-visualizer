@@ -761,10 +761,10 @@ GtSequenceDiagramExamples >> themedSequenceDiagramElement [
 						ifNotNil: [ :aHead | 
 							self
 								assert: (aHead background paint color blocResolveColorForTheme: aTheme)
-								equals: foreground.
+								equals: neutralBorder.
 							self
 								assert: (aHead border paint color blocResolveColorForTheme: aTheme)
-								equals: foreground ] ].
+								equals: neutralBorder ] ].
 			lifelines
 				do: [ :aLine | 
 					self

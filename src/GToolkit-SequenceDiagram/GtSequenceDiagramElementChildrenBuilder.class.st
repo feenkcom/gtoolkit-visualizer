@@ -17,8 +17,7 @@ GtSequenceDiagramElementChildrenBuilder class >> fromSequenceDiagramViewModel: a
 
 { #category : #building }
 GtSequenceDiagramElementChildrenBuilder >> build [
-	self buildParticipantHeaderElements.
-	self buildMessageElements.
+	self buildWithParticipantSpacing: nil
 ]
 
 { #category : #building }
@@ -34,26 +33,36 @@ GtSequenceDiagramElementChildrenBuilder >> buildMessageElements [
 
 { #category : #building }
 GtSequenceDiagramElementChildrenBuilder >> buildParticipantHeaderElements [
-	| allHeaderElements aLongestMethodName aMargin |
+	| aLongestMethodName aNameLength |
 	aLongestMethodName := self specification messageViewModels
 			detectMax: [ :each | each name size ].
-	aMargin := aLongestMethodName
-			ifNil: [ BlInsets left: 5 right: 5 ]
-			ifNotNil: [ | aNameLegth |
-				aNameLegth := aLongestMethodName name size.
-				aNameLegth < 15
-					ifTrue: [ BlInsets left: 5 right: 5 ]
-					ifFalse: [ | anExtra |
-						anExtra := (aNameLegth - 15) * 2.
-						BlInsets left: 5 + anExtra right: 5 + anExtra ] ].
+	aNameLength := aLongestMethodName
+			ifNil: [ 0 ]
+			ifNotNil: [ :each | each name size ].
+	self
+		buildParticipantHeaderElementsWithSpacing: 10 + ((aNameLength - 15 max: 0) * 4)
+]
 
+{ #category : #building }
+GtSequenceDiagramElementChildrenBuilder >> buildParticipantHeaderElementsWithSpacing: aNumber [
+	| allHeaderElements horizontalMargin aMargin |
+	horizontalMargin := aNumber / 2.0.
+	aMargin := BlInsets left: horizontalMargin right: horizontalMargin.
 	allHeaderElements := self specification participantViewModels
 			collect: [ :eachViewModel | 
-				| aHeadElement |
-				aHeadElement := eachViewModel newParticipantElementUsingBuilder: self.
-				aHeadElement margin: aMargin.
-				aHeadElement ].
+				| aHeader |
+				aHeader := eachViewModel newParticipantElementUsingBuilder: self.
+				aHeader margin: aMargin.
+				aHeader ].
 	self specification participantHeaderElements: allHeaderElements
+]
+
+{ #category : #building }
+GtSequenceDiagramElementChildrenBuilder >> buildWithParticipantSpacing: aNumberOrNil [
+	aNumberOrNil
+		ifNil: [ self buildParticipantHeaderElements ]
+		ifNotNil: [ :aNumber | self buildParticipantHeaderElementsWithSpacing: aNumber ].
+	self buildMessageElements
 ]
 
 { #category : #building }

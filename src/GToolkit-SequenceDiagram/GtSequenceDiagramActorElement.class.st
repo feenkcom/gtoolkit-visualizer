@@ -40,21 +40,8 @@ GtSequenceDiagramActorElement >> initializeAsyncElementFuture [
 
 { #category : #initialization }
 GtSequenceDiagramActorElement >> initializeChildren [
-	| aScalableActorElement |
-	actorElement := BrGlamorousVectorIcons actor asElement.
-
-	aScalableActorElement := actorElement asScalableElement
-			height: 42;
-			constraintsDo: [ :c | c linear horizontal alignCenter ].
-
-	labelElement := BrLabel new
-			fitContent;
-			aptitude: BrGlamorousLabelAptitude new;
-			text: 'Actor';
-			constraintsDo: [ :c | c linear horizontal alignCenter ].
-
-	self addChild: aScalableActorElement.
-	self addChild: labelElement
+	self updateIcon: nil.
+	self updateLabel: 'Actor'
 ]
 
 { #category : #initialization }
@@ -68,6 +55,37 @@ GtSequenceDiagramActorElement >> initializeStyle [
 		aptitude: (BrStyleCommonAptitude new
 				hovered: [ :aStyle | aStyle do: [ self styleHovered ] after: [ self styleDefault ] ]).
 	self styleDefault
+]
+
+{ #category : #'private - instance creation' }
+GtSequenceDiagramActorElement >> newActorButton [
+	^ BrButton new
+		action: [ :aButton :aModel :anEvent | self onMouseClick: anEvent ];
+		yourself
+]
+
+{ #category : #'private - instance creation' }
+GtSequenceDiagramActorElement >> newFadedButtonWith: aContentAptitude [
+	^ self newActorButton
+		aptitude: BrGlamorousFadedButtonExteriourAptitude new
+				+ BrGlamorousButtonRectangularAptitude new + aContentAptitude;
+		yourself
+]
+
+{ #category : #'private - instance creation' }
+GtSequenceDiagramActorElement >> newIconButton: anIconStencil [
+	^ (self newFadedButtonWith: BrGlamorousButtonIconAptitude new)
+		beSmallSize;
+		icon: anIconStencil;
+		yourself
+]
+
+{ #category : #'private - instance creation' }
+GtSequenceDiagramActorElement >> newTextButton: aName [
+	^ self newActorButton
+		aptitude: BrGlamorousFadedButtonWithLabelAptitude;
+		label: aName;
+		yourself
 ]
 
 { #category : #'private - event handling' }
@@ -97,18 +115,24 @@ GtSequenceDiagramActorElement >> requestElementUpdate [
 GtSequenceDiagramActorElement >> styleDefault [
 	| aForeground |
 	aForeground := self theme label defaultTextForeground.
-	labelElement aptitude foreground: aForeground.
-	actorElement
-		background: self theme default contentBackground;
-		border: (BlBorder paint: aForeground width: 1)
+	labelElement ifNotNil: [ :aLabel | aLabel aptitude foreground: aForeground ].
+	self styleIconWithBorderColor: aForeground
 ]
 
 { #category : #'private - styling' }
 GtSequenceDiagramActorElement >> styleHovered [
 	self hasInspecteableModel ifFalse: [ ^ self ].
-	labelElement aptitude foreground: self theme button hoveredTextColor.
-	actorElement
-		border: (BlBorder paint: self theme button hoveredBorderColor width: 1)
+	labelElement
+		ifNotNil: [ :aLabel | aLabel aptitude foreground: self theme button hoveredTextColor ].
+	self styleIconWithBorderColor: self theme button hoveredBorderColor
+]
+
+{ #category : #styling }
+GtSequenceDiagramActorElement >> styleIconWithBorderColor: aColor [
+	(actorElement isKindOf: BlScalableElement) ifFalse: [ ^ self ].
+	actorElement contentElement
+		background: self theme default contentBackground;
+		border: (BlBorder paint: aColor width: 1)
 ]
 
 { #category : #'api - participant view model' }
@@ -125,8 +149,51 @@ GtSequenceDiagramActorElement >> unsubscribeFromParticipantViewModel [
 ]
 
 { #category : #'private - updating' }
+GtSequenceDiagramActorElement >> updateActorElement: anElement [
+	anElement constraintsDo: [ :c | c linear horizontal alignCenter ].
+	actorElement
+		ifNil: [ self addChild: anElement at: 1 ]
+		ifNotNil: [ self replaceChild: actorElement with: anElement ].
+	actorElement := anElement
+]
+
+{ #category : #'private - updating' }
 GtSequenceDiagramActorElement >> updateElementWithParticipant: aParticipant [
-	labelElement text: aParticipant name.
-	
-	aParticipant hasModel ifFalse: [ ^ self ].
+	aParticipant isTextOnly
+		ifTrue: [ self updateActorElement: (self newTextButton: aParticipant name).
+			self updateLabel: nil ]
+		ifFalse: [ self updateIcon: aParticipant icon.
+			self updateLabel: aParticipant name ].
+	((self states hasState: BlElementState hovered)
+		and: [ self hasInspecteableModel ])
+		ifTrue: [ self styleHovered ]
+		ifFalse: [ self styleDefault ]
+]
+
+{ #category : #'private - updating' }
+GtSequenceDiagramActorElement >> updateIcon: anIconStencil [
+	self
+		updateActorElement: (anIconStencil
+				ifNil: [ BrGlamorousVectorIcons actor asElement asScalableElement
+						height: 42;
+						yourself ]
+				ifNotNil: [ self newIconButton: anIconStencil ])
+]
+
+{ #category : #'private - updating' }
+GtSequenceDiagramActorElement >> updateLabel: aName [
+	| aText |
+	aText := aName ifNil: [ '' ].
+	aText
+		ifEmpty: [ labelElement
+				ifNotNil: [ self removeChild: labelElement.
+					labelElement := nil ].
+			^ self ].
+	labelElement
+		ifNil: [ labelElement := BrLabel new
+					fitContent;
+					aptitude: BrGlamorousLabelAptitude new;
+					constraintsDo: [ :c | c linear horizontal alignCenter ].
+			self addChild: labelElement ].
+	labelElement text: aText
 ]
