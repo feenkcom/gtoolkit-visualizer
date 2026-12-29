@@ -183,7 +183,7 @@ GtSequenceDiagramActorElement >> updateIcon: anIconStencil [
 { #category : #'private - updating' }
 GtSequenceDiagramActorElement >> updateLabel: aName [
 	| aText |
-	aText := aName ifNil: [ '' ] ifNotNil: #asRopedText.
+	aText := aName ifNil: [ '' ].
 	aText
 		ifEmpty: [ labelElement
 				ifNotNil: [ self removeChild: labelElement.
